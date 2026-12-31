@@ -71,10 +71,10 @@
 
         #surprise {
             display: none;
-            max-width: 750px;
             width: 100%;
-            padding: 30px 15px;
-            animation: reveal 1.2s ease;
+            max-width: 1250px;
+            padding: 24px;
+            animation: reveal 1s ease;
         }
 
         @keyframes reveal {
@@ -89,56 +89,26 @@
             }
         }
 
-        .message {
-            background: #ffffff12;
-            border: 1px solid #f6c995;
-            border-radius: 20px;
-            padding: 28px;
-            line-height: 1.9;
-            margin: 25px auto;
-        }
-
-        .gallery {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 18px;
-            margin: 35px 0;
-        }
-
-        .photo {
-            background: white;
-            padding: 9px 9px 25px;
-            width: 175px;
-            transform: rotate(-4deg);
-            animation: pop 1s ease both;
-        }
-
-        .photo:nth-child(even) {
-            transform: rotate(4deg);
-        }
-
-        .photo img {
+        .birthday-message {
             width: 100%;
-            height: 160px;
-            object-fit: cover;
+            max-width: 820px;
+            margin: 24px auto;
+            padding: 24px 28px;
+            border: 1px solid rgba(246, 201, 149, .75);
+            border-radius: 20px;
+            background: rgba(255, 255, 255, .09);
+            line-height: 1.85;
+            font-size: 17px;
+            text-align: left;
+            box-shadow: 0 12px 35px #0005;
         }
 
-        .photo p {
-            color: #333;
-            font-size: 13px;
-            margin: 8px 0 0;
+        .birthday-message p {
+            margin: 0 0 14px;
         }
 
-        @keyframes pop {
-            from {
-                opacity: 0;
-                transform: scale(.5);
-            }
-
-            to {
-                opacity: 1;
-            }
+        .birthday-message p:last-child {
+            margin-bottom: 0;
         }
 
         button {
@@ -150,25 +120,122 @@
             font-size: 16px;
             cursor: pointer;
             margin-top: 20px;
+            font-family: inherit;
+            transition: transform .2s ease, box-shadow .2s ease;
         }
 
-        #hearts {
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 20px #0005;
+        }
+
+        #memoriesSection {
+            display: none;
+            width: 100%;
+            max-width: 950px;
+            margin: 35px auto 10px;
+            animation: reveal .7s ease;
+        }
+
+        .carousel {
+            width: min(82vw, 820px);
+            height: min(64vh, 640px);
+            margin: 0 auto;
+            overflow: hidden;
+            border: 8px solid rgba(255, 255, 255, .12);
+            border-radius: 20px;
+            background: #100d1b;
+            box-shadow: 0 15px 45px #0009;
+            touch-action: pan-y;
+            cursor: zoom-in;
+        }
+
+        .carousel-track {
+            display: flex;
+            width: 100%;
+            height: 100%;
+            transition: transform .75s cubic-bezier(.22, .75, .25, 1);
+        }
+
+        .carousel-slide {
+            flex: 0 0 100%;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .carousel-slide img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            pointer-events: none;
+        }
+
+        #slideCounter {
+            color: #ffd9a0;
+            margin: 14px 0 4px;
+            font-size: 16px;
+        }
+
+        .slideshow-hint {
+            color: #f7cfa9;
+            font-size: 14px;
+        }
+
+        @media (max-width: 600px) {
+            #surprise {
+                padding: 12px;
+            }
+
+            .birthday-message {
+                padding: 18px;
+                font-size: 15px;
+            }
+
+            .carousel {
+                width: calc(100vw - 28px);
+                height: 55vh;
+                border-width: 5px;
+            }
+        }
+
+        #photoViewer {
+            display: none;
             position: fixed;
             inset: 0;
-            pointer-events: none;
-            overflow: hidden;
+            z-index: 30;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            background: rgba(0, 0, 0, .96);
+            cursor: zoom-out;
         }
 
-        .heart {
-            position: absolute;
-            bottom: -30px;
-            animation: float 5s linear forwards;
+        #photoViewer img {
+            display: block;
+            max-width: 96vw;
+            max-height: 94vh;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            border-radius: 10px;
         }
 
-        @keyframes float {
-            to {
-                transform: translateY(-110vh) rotate(360deg);
-                opacity: 0;
+        @media (max-width: 600px) {
+            #surprise {
+                padding: 12px;
+            }
+
+            .gallery {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+
+            .photo img {
+                height: min(72vh, 520px);
             }
         }
 
@@ -192,7 +259,6 @@
 <body>
 
     <canvas id="fireworks"></canvas>
-    <div id="hearts"></div>
 
     <div class="container">
 
@@ -205,59 +271,48 @@
             <p class="hint">✨ Click the secret envelope to open ✨</p>
         </div>
 
-        <div id="surprise">
+        <div id="surprise" aria-label="Birthday surprise">
+            <h1>Many many happy returns of the day ra Jayanth 🥂❤️</h1>
+            <h2>Dear my special friend ❤️</h2>
 
-            <h1>Many many Happy return of the day ra 🥂</h1>
-
-            <h2>Dear My Special Friend ❤️</h2>
-
-            <div class="message">
-                Before your special day begins, I just want you to know how special you are to me. ❤️
-
-                Every laugh, every crazy moment, every little conversation, and every memory we've created means more to
-                me than words can explain.
-
-                Life changes, people get busy, and journeys take different directions, but some friendships will always
-                hold a special place in our hearts.
-
-                Thank you for being such a beautiful part of my story.
-
-                On your birthday, I wish you endless happiness, great success, good health, unforgettable adventures,
-                and countless reasons to smile.
-
-                May this new chapter of your life bring you everything you've been dreaming of and even more beautiful
-                surprises.
-
-                Happy Birthday! 🎂❤️ Keep smiling, keep shining, and never stop being the amazing person you are.**
-
-                <br><br>
-                <strong>Here's to more memories together! ❤️</strong>
+            <div class="birthday-message">
+                <p>Before your special day begins, I just want you to know how special you are to me. ❤️</p>
+                <p>Every laugh, every crazy moment, every little conversation, and every memory we've created means more
+                    to me than words can explain.</p>
+                <p>Life changes, people get busy, and journeys take different directions, but some friendships will
+                    always hold a special place in our hearts.</p>
+                <p>Thank you for being such a beautiful part of my story.</p>
+                <p>On your birthday, I wish you endless happiness, great success, good health, unforgettable adventures,
+                    and countless reasons to smile.</p>
+                <p>May this new chapter of your life bring you everything you've been dreaming of and even more
+                    beautiful surprises.</p>
+                <p><strong>Happy Birthday! 🎂❤️ Keep smiling, keep shining, and never stop being the amazing person you
+                        are.</strong></p>
+                <p><strong>Here's to many more memories together! ❤️</strong></p>
             </div>
 
-            <h2>Our Memories Together 📸</h2>
+            <button id="memoriesButton" onclick="showMemories()">📸 Check Memories</button>
 
-            <div class="gallery">
-                <div class="photo">
-                    <img src="images/JayanthBirthday4.jpeg" alt="Our memory">
-                    <p>Forever memories ❤️</p>
+            <section id="memoriesSection" aria-label="Photo memories">
+                <h2>Our Memories Together ❤️</h2>
+                <div class="carousel" id="memoryCarousel">
+                    <div class="carousel-track" id="carouselTrack">
+                        <div class="carousel-slide"><img src="images/JayanthBirthday4.jpeg" alt="Memory photo 1"></div>
+                        <div class="carousel-slide"><img src="images/JayanthBirthday.jpeg" alt="Memory photo 3"></div>
+                        <div class="carousel-slide"><img src="images/JaynthBirthday2.jpeg" alt="Memory photo 2"></div>
+                        <div class="carousel-slide"><img src="images/JayanthBirthday3.jpeg" alt="Memory photo 3"></div>
+                    </div>
                 </div>
+                <p id="slideCounter">1 / 4</p>
+                <p class="slideshow-hint">
+                    ❤️ Memories change automatically every 3 seconds.
+                    Swipe on your phone or click a photo to view it fullscreen.
+                </p>
+            </section>
+        </div>
 
-                <div class="photo">
-                    <img src="images/Jaya_birthdy.jpeg" alt="Our memory">
-                    <p>Crazy moments 😂</p>
-                </div>
-
-                <div class="photo">
-                    <img src="images/JayanthBirthday3.jpeg" alt="Our memory">
-                    <p>Unforgettable ✨</p>
-                </div>
-            </div>
-
-            <h2>Stay happy. Stay blessed. ❤️</h2>
-            <h1>Happy New Year once again!</h1>
-
-            <button onclick="location.reload()">Replay Surprise 💌</button>
-
+        <div id="photoViewer" onclick="closePhoto()" aria-label="Expanded photo">
+            <img id="expandedPhoto" src="" alt="Expanded memory">
         </div>
 
     </div>
@@ -341,25 +396,119 @@
         function openLetter() {
             document.getElementById("locked").style.display = "none";
             document.getElementById("surprise").style.display = "block";
-
-            for (let i = 0; i < 35; i++) {
-                setTimeout(createHeart, i * 100);
-            }
         }
 
-        function createHeart() {
-            const heart = document.createElement("div");
-            heart.className = "heart";
-            heart.textContent = ["❤️", "💖", "✨", "💕"][
-                Math.floor(Math.random() * 4)
-            ];
 
-            heart.style.left = Math.random() * 100 + "vw";
-            heart.style.fontSize = (15 + Math.random() * 25) + "px";
+        // Automatically detect all photos in the carousel
+        const carousel = document.getElementById("memoryCarousel");
+        const carouselTrack = document.getElementById("carouselTrack");
 
-            document.getElementById("hearts").appendChild(heart);
+        const memoryPhotos = Array.from(
+            carouselTrack.querySelectorAll(".carousel-slide img")
+        );
 
-            setTimeout(() => heart.remove(), 5000);
+        let currentSlide = 0;
+        let slideshowTimer = null;
+        let touchStartX = 0;
+
+        // Display the current photo
+        function renderSlide() {
+            if (memoryPhotos.length === 0) return;
+
+            // Keep slide index within the valid range
+            currentSlide = (currentSlide + memoryPhotos.length) % memoryPhotos.length;
+
+            carouselTrack.style.transform =
+                `translateX(-${currentSlide * 100}%)`;
+
+            document.getElementById("slideCounter").textContent =
+                `${currentSlide + 1} / ${memoryPhotos.length}`;
+        }
+
+        // Open the memories section
+        function showMemories() {
+            const section = document.getElementById("memoriesSection");
+
+            section.style.display = "block";
+
+            currentSlide = 0;
+            renderSlide();
+
+            section.scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+
+            restartSlideshow();
+        }
+
+        // Automatically change photos every 3 seconds
+        function restartSlideshow() {
+            clearInterval(slideshowTimer);
+
+            if (memoryPhotos.length <= 1) return;
+
+            slideshowTimer = setInterval(() => {
+                currentSlide = (currentSlide + 1) % memoryPhotos.length;
+                renderSlide();
+            }, 3000);
+        }
+
+        // Open the currently displayed photo in fullscreen
+        carousel.addEventListener("click", () => {
+            if (memoryPhotos.length === 0) return;
+
+            const activeImage = memoryPhotos[currentSlide];
+
+            document.getElementById("expandedPhoto").src = activeImage.src;
+            document.getElementById("photoViewer").style.display = "flex";
+        });
+
+        // Swipe support for mobile phones
+        carousel.addEventListener("touchstart", event => {
+            touchStartX = event.changedTouches[0].screenX;
+        }, { passive: true });
+
+        carousel.addEventListener("touchend", event => {
+            const touchEndX = event.changedTouches[0].screenX;
+            const distance = touchEndX - touchStartX;
+
+            if (Math.abs(distance) > 45 && memoryPhotos.length > 1) {
+                currentSlide = (
+                    currentSlide + (distance < 0 ? 1 : -1) + memoryPhotos.length
+                ) % memoryPhotos.length;
+
+                renderSlide();
+                restartSlideshow();
+            }
+        }, { passive: true });
+
+        // Close fullscreen photo
+        function closePhoto() {
+            document.getElementById("photoViewer").style.display = "none";
+            document.getElementById("expandedPhoto").src = "";
+        }
+
+        // Close fullscreen photo with Escape key
+        document.addEventListener("keydown", event => {
+            if (event.key === "Escape") {
+                closePhoto();
+            }
+        });
+
+        // Show missing image paths in the browser console
+        memoryPhotos.forEach(img => {
+            img.addEventListener("error", () => {
+                console.error("Could not load photo:", img.getAttribute("src"));
+            });
+        });
+
+        // Initialize photo counter
+        renderSlide();
+
+        function closePhoto() {
+            document.getElementById("photoViewer").style.display = "none";
+            document.getElementById("expandedPhoto").src = "";
         }
     </script>
 
