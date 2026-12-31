@@ -324,7 +324,7 @@
 
 
             <h2>Stay happy. Stay blessed. ❤️</h2>
-            <h1>Happy New Year!</h1>
+            <h1>Happy New Year Once Again!</h1>
 
             <button onclick="location.reload()">Replay Surprise 💌</button>
 
@@ -439,9 +439,9 @@
 
             "🕊️ PEACE: May you always have peace in your heart, strength in difficult times and courage to chase your dreams.",
 
-            "🌍 ADVENTURES: May this year bring amazing trips, crazy adventures and memories worth remembering forever.",
+            "🌍 ADVENTURES: May this year bring amazing trips with me, crazy adventures and memories worth remembering forever.",
 
-            "🤝 FRIENDSHIP: No matter where life takes us, I hope our friendship remains just as special. Here's to many more memories together!"
+            "🤝 FRIENDSHIP: No matter where life takes us, I hope our friendship remains just as special."
         ];
 
         function revealWish(index) {
@@ -455,6 +455,60 @@
             }, 250);
         }
 
+    </script>
+    <script>
+        const NICKNAME = "LILLIPUT";
+
+        const opened = new Set();
+
+        document.querySelectorAll(".wish-stars button").forEach((star, i) => {
+            star.addEventListener("click", () => {
+                opened.add(i);
+                if (opened.size === 5 && !document.getElementById("secretStar")) {
+                    addSecretStar();
+                }
+            });
+        });
+
+        function addSecretStar() {
+            const star = document.createElement("button");
+            star.id = "secretStar";
+            star.textContent = "🌟";
+            star.style.boxShadow = "0 0 25px gold";
+
+            star.onclick = () => {
+                const message = document.getElementById("wishMessage");
+                message.style.opacity = 0;
+
+                // waits for any earlier wish to finish loading
+                setTimeout(() => {
+                    message.textContent =
+                        "🤫 One last secret: in my heart, you're not just Half Ticket " +
+                        "You're also a " + NICKNAME + "🤫 ";
+                    message.style.opacity = 1;
+                    for (let i = 0; i < 35; i++) setTimeout(createHeart, i * 100);
+                }, 300);
+            };
+
+            document.querySelector(".wish-stars").appendChild(star);
+        }
+    </script>
+    <script>
+        const pics = ["star1_happiness", "star2_success", "star3_peace",
+            "star4_adventures", "star5_friendship", "star6_secret"];
+
+        const starImg = document.createElement("img");
+        starImg.style.cssText =
+            "display:none;width:100%;max-width:300px;margin:0 auto 18px;border-radius:16px";
+        document.getElementById("wishMessage").before(starImg);
+
+        document.querySelector(".wish-stars").addEventListener("click", e => {
+            const star = e.target.closest("button");
+            if (!star) return;
+            const i = [...star.parentElement.children].indexOf(star);
+            starImg.src = pics[i] + ".png";
+            starImg.style.display = "block";
+        });
     </script>
 
 </body>
