@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>A Secret For You ❤️</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #160e28, #381b3c, #11152c);
+            color: white;
+            font-family: Georgia, serif;
+            text-align: center;
+            overflow-x: hidden;
+        }
+
+        .container {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 25px;
+        }
+
+        h1 {
+            color: #ffd9a0;
+        }
+
+        .envelope {
+            width: 210px;
+            height: 140px;
+            margin: 40px auto;
+            background: #d99a70;
+            position: relative;
+            cursor: pointer;
+            border-radius: 8px;
+            box-shadow: 0 12px 45px #0008;
+            transition: .5s;
+        }
+
+        .envelope::before {
+            content: "💌";
+            font-size: 65px;
+            position: absolute;
+            top: 35px;
+            left: 72px;
+        }
+
+        .envelope:hover {
+            transform: scale(1.08);
+        }
+
+        .hint {
+            color: #f7cfa9;
+            animation: glow 2s infinite alternate;
+        }
+
+        @keyframes glow {
+            to {
+                text-shadow: 0 0 15px #ffc4d8;
+            }
+        }
+
+        #surprise {
+            display: none;
+            max-width: 750px;
+            width: 100%;
+            padding: 30px 15px;
+            animation: reveal 1.2s ease;
+        }
+
+        @keyframes reveal {
+            from {
+                opacity: 0;
+                transform: translateY(35px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .message {
+            background: #ffffff12;
+            border: 1px solid #f6c995;
+            border-radius: 20px;
+            padding: 28px;
+            line-height: 1.9;
+            margin: 25px auto;
+        }
+
+        .gallery {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 18px;
+            margin: 35px 0;
+        }
+
+        .photo {
+            background: white;
+            padding: 9px 9px 25px;
+            width: 175px;
+            transform: rotate(-4deg);
+            animation: pop 1s ease both;
+        }
+
+        .photo:nth-child(even) {
+            transform: rotate(4deg);
+        }
+
+        .photo img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+        }
+
+        .photo p {
+            color: #333;
+            font-size: 13px;
+            margin: 8px 0 0;
+        }
+
+        @keyframes pop {
+            from {
+                opacity: 0;
+                transform: scale(.5);
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        button {
+            background: #f6cb91;
+            color: #32192b;
+            border: none;
+            border-radius: 25px;
+            padding: 14px 25px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        #hearts {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .heart {
+            position: absolute;
+            bottom: -30px;
+            animation: float 5s linear forwards;
+        }
+
+        @keyframes float {
+            to {
+                transform: translateY(-110vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        #fireworks {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        /* Keep your content above the fireworks */
+        .container {
+            position: relative;
+            z-index: 2;
+        }
+    </style>
+</head>
+
+<body>
+
+    <canvas id="fireworks"></canvas>
+    <div id="hearts"></div>
+
+    <div class="container">
+
+        <div id="locked">
+            <h1>Happy New Year ra Jayanth ❤️</h1>
+            <p>I have something special for you...</p>
+
+            <div class="envelope" onclick="openLetter()"></div>
+
+            <p class="hint">✨ Click the secret envelope to open ✨</p>
+        </div>
+
+        <div id="surprise">
+
+            <h1>Many many Happy return of the day ra 🥂</h1>
+
+            <h2>Dear My Special Friend ❤️</h2>
+
+            <div class="message">
+                Before your special day begins, I just want you to know how special you are to me. ❤️
+
+                Every laugh, every crazy moment, every little conversation, and every memory we've created means more to
+                me than words can explain.
+
+                Life changes, people get busy, and journeys take different directions, but some friendships will always
+                hold a special place in our hearts.
+
+                Thank you for being such a beautiful part of my story.
+
+                On your birthday, I wish you endless happiness, great success, good health, unforgettable adventures,
+                and countless reasons to smile.
+
+                May this new chapter of your life bring you everything you've been dreaming of and even more beautiful
+                surprises.
+
+                Happy Birthday! 🎂❤️ Keep smiling, keep shining, and never stop being the amazing person you are.**
+
+                <br><br>
+                <strong>Here's to more memories together! ❤️</strong>
+            </div>
+
+            <h2>Our Memories Together 📸</h2>
+
+            <div class="gallery">
+                <div class="photo">
+                    <img src="images/JayanthBirthday4.jpeg" alt="Our memory">
+                    <p>Forever memories ❤️</p>
+                </div>
+
+                <div class="photo">
+                    <img src="images/Jaya_birthdy.jpeg" alt="Our memory">
+                    <p>Crazy moments 😂</p>
+                </div>
+
+                <div class="photo">
+                    <img src="images/JayanthBirthday3.jpeg" alt="Our memory">
+                    <p>Unforgettable ✨</p>
+                </div>
+            </div>
+
+            <h2>Stay happy. Stay blessed. ❤️</h2>
+            <h1>Happy New Year once again!</h1>
+
+            <button onclick="location.reload()">Replay Surprise 💌</button>
+
+        </div>
+
+    </div>
+
+    <script>
+        const canvas = document.getElementById("fireworks");
+        const ctx = canvas.getContext("2d");
+
+        let particles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+
+        resizeCanvas();
+        window.addEventListener("resize", resizeCanvas);
+
+        function createFirework() {
+            const x = Math.random() * canvas.width;
+            const y = Math.random() * canvas.height * 0.65;
+
+            const colors = [
+                "#ffcc66",
+                "#ff4d6d",
+                "#70e1ff",
+                "#ffffff",
+                "#d88cff",
+                "#7dffb3"
+            ];
+
+            const color = colors[
+                Math.floor(Math.random() * colors.length)
+            ];
+
+            for (let i = 0; i < 75; i++) {
+                const angle = Math.random() * Math.PI * 2;
+                const speed = Math.random() * 5 + 1;
+
+                particles.push({
+                    x,
+                    y,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed,
+                    alpha: 1,
+                    color,
+                    size: Math.random() * 3 + 1
+                });
+            }
+        }
+
+        function animateFireworks() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            particles.forEach(p => {
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += 0.025;
+                p.alpha -= 0.012;
+
+                ctx.globalAlpha = Math.max(0, p.alpha);
+                ctx.fillStyle = p.color;
+                ctx.shadowBlur = 12;
+                ctx.shadowColor = p.color;
+
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                ctx.fill();
+            });
+
+            ctx.globalAlpha = 1;
+            ctx.shadowBlur = 0;
+
+            particles = particles.filter(p => p.alpha > 0);
+
+            requestAnimationFrame(animateFireworks);
+        }
+
+        setInterval(createFirework, 700);
+        animateFireworks();
+        function openLetter() {
+            document.getElementById("locked").style.display = "none";
+            document.getElementById("surprise").style.display = "block";
+
+            for (let i = 0; i < 35; i++) {
+                setTimeout(createHeart, i * 100);
+            }
+        }
+
+        function createHeart() {
+            const heart = document.createElement("div");
+            heart.className = "heart";
+            heart.textContent = ["❤️", "💖", "✨", "💕"][
+                Math.floor(Math.random() * 4)
+            ];
+
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.fontSize = (15 + Math.random() * 25) + "px";
+
+            document.getElementById("hearts").appendChild(heart);
+
+            setTimeout(() => heart.remove(), 5000);
+        }
+    </script>
+
+</body>
+
+</html>
